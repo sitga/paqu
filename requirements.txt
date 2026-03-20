@@ -1,0 +1,12 @@
+# 博客文章爬虫工具依赖
+# 安装命令: pip install -r requirements.txt
+
+# 网页请求库
+requests>=2.31.0
+
+# HTML解析库
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 类型提示支持（Python 3.8+）
+typing-extensions>=4.0.0; python_version<"3.10"
