@@ -61,8 +61,11 @@ class BlogCrawler:
         {'container': '.post, .article, .blog-post', 'title': 'h1, h2, h3, .title',
          'time': 'time, .time, .date', 'author': '.author',
          'summary': '.summary, .excerpt, p', 'link': 'a'},
-        {'container': 'li', 'title': 'h1, h2, h3, h4, a, .title',
-         'time': 'time, .time, .date', 'author': '.author',
+        {'container': '.news_item, .post_item, .article_item', 'title': 'h1, h2, .news_title, .post_title',
+         'time': '.time, .date, .post_date', 'author': '.author, .news_meta a',
+         'summary': '.news_summary, .post_summary', 'link': 'a'},
+        {'container': '.item, .entry, .list-item', 'title': 'h1, h2, h3, .title, a',
+         'time': 'time, .time, .date', 'author': '.author, .name',
          'summary': '.summary, .excerpt, p', 'link': 'a'},
     ]
     
@@ -251,6 +254,117 @@ class BlogCrawler:
         
         return articles
 
+    NAV_KEYWORDS = [
+        '登录', '注册', '首页', '关于', '联系', '帮助', '客服',
+        'login', 'register', 'signin', 'signup', 'home', 'about', 'contact', 'help',
+        '更多', '菜单', 'menu', 'search', '搜索', 'QQ', '微信', '微博',
+        'javascript', 'mailto:', 'tel:', '#', 'javascript:void',
+        '订阅', '投稿', '广告', '合作', '版权', '备案',
+        '返回', 'top', 'bottom', 'back', 'next', 'prev',
+        'app', '下载', 'download', 'APP', '软件',
+        '条款', '协议', 'policy', 'terms', 'privacy',
+        'feedback', '友链', '友链', '收藏', 'favor',
+        '会员', '周边', '新闻', '博问', '闪存', '班级', '赞助商',
+        '发现', '分类', '精华', '候选', '关注', '我评', '我赞', '足迹', '反馈',
+    ]
+    
+    ARTICLE_URL_PATTERNS = [
+        '/article/', '/post/', '/p/', '/blog/', '/news/',
+        '/topic/', '/question/', '/tech/', '/coding/', '/code/',
+        '/news/', '/info/', '/detail/',
+    ]
+
+    def _is_valid_article_link(self, href: str, text: str, base_url: str) -> bool:
+        """
+        判断链接是否为文章链接
+        
+        Args:
+            href: 链接href属性
+            text: 链接文本
+            base_url: 基础URL
+            
+        Returns:
+            是否为有效文章链接
+        """
+        href_lower = href.lower()
+        text_lower = text.lower().strip()
+        
+        if not href or href.startswith('#') or 'javascript' in href_lower or href.startswith('mailto:') or href.startswith('tel:'):
+            return False
+        
+        for keyword in self.NAV_KEYWORDS:
+            if keyword.lower() in text_lower:
+                return False
+        
+        if any(pattern in href_lower for pattern in self.ARTICLE_URL_PATTERNS):
+            return True
+        
+        if len(text) >= 8 and len(text) <= 150:
+            if any(c.isdigit() for c in text) or any(ord(c) > 127 for c in text):
+                return True
+        
+        return False
+
+    def _extract_meta_info(self, container: BeautifulSoup) -> tuple[str, str]:
+        """
+        从容器中提取元信息（时间、作者）
+        
+        Args:
+            container: BeautifulSoup容器元素
+            
+        Returns:
+            (发布时间, 作者)
+        """
+        publish_time = ""
+        author = ""
+        
+        time_elem = container.find('time')
+        if not time_elem:
+            time_elem = container.find(['span', 'p', 'div'], class_=lambda x: x and any(
+                k in str(x).lower() for k in ['time', 'date', 'pub', 'create']
+            ))
+        if time_elem:
+            publish_time = time_elem.get('datetime', '') or time_elem.get_text(strip=True)
+        
+        author_elem = container.find(['a', 'span'], class_=lambda x: x and 'author' in str(x).lower())
+        if not author_elem:
+            author_elem = container.find(['a', 'span'], attrs={'rel': 'author'})
+        if author_elem:
+            author = author_elem.get_text(strip=True)
+        
+        return publish_time, author
+
+    def _extract_summary(self, container: BeautifulSoup, exclude_text: str) -> str:
+        """
+        从容器中提取摘要
+        
+        Args:
+            container: BeautifulSoup容器元素
+            exclude_text: 需要排除的文本
+            
+        Returns:
+            摘要文本
+        """
+        summary = ""
+        
+        summary_elem = container.find(['p', 'div'], class_=lambda x: x and any(
+            k in str(x).lower() for k in ['summary', 'excerpt', 'desc', 'intro', 'content']
+        ))
+        if summary_elem:
+            summary = summary_elem.get_text(strip=True)
+        
+        if not summary:
+            for p in container.find_all('p'):
+                p_text = p.get_text(strip=True)
+                if len(p_text) > 20 and p_text != exclude_text and len(p_text) < 300:
+                    summary = p_text
+                    break
+        
+        if len(summary) > 200:
+            summary = summary[:200] + "..."
+        
+        return summary
+
     def _generic_parse(self, soup: BeautifulSoup, base_url: str) -> List[ArticleInfo]:
         """
         通用解析策略，当预设选择器都失败时使用
@@ -263,55 +377,72 @@ class BlogCrawler:
             文章信息列表
         """
         articles = []
-        
-        links = soup.find_all('a', href=True)
         seen_urls = set()
         
-        for link in links:
-            href = link['href']
-            full_url = urljoin(base_url, href)
+        link_containers = soup.find_all(['div', 'li', 'article', 'section'], class_=lambda x: x and any(
+            k in str(x).lower() for k in ['post', 'article', 'item', 'entry', 'card', 'list', 'news', 'topic']
+        ))
+        
+        if not link_containers:
+            link_containers = soup.find_all(['div', 'li', 'article'], attrs={'class': True})
+        
+        for container in link_containers:
+            links = container.find_all('a', href=True)
             
-            if full_url in seen_urls:
-                continue
-            seen_urls.add(full_url)
-            
-            text = link.get_text(strip=True)
-            if len(text) < 5 or len(text) > 200:
-                continue
-            
-            parent = link.find_parent(['div', 'li', 'article', 'section'])
-            summary = ""
-            author = ""
-            publish_time = ""
-            
-            if parent:
-                time_elem = parent.find(['time', 'span', 'p'], class_=lambda x: x and any(
-                    k in str(x).lower() for k in ['time', 'date', 'pub']
-                ))
-                if time_elem:
-                    publish_time = time_elem.get_text(strip=True)
+            for link in links:
+                href = link.get('href', '')
+                text = link.get_text(strip=True)
                 
-                author_elem = parent.find(['span', 'a', 'p'], class_=lambda x: x and 'author' in str(x).lower())
-                if author_elem:
-                    author = author_elem.get_text(strip=True)
+                if not text or len(text) < 5:
+                    continue
                 
-                for p in parent.find_all('p'):
-                    p_text = p.get_text(strip=True)
-                    if len(p_text) > 30 and p_text != text:
-                        summary = p_text[:200] + "..." if len(p_text) > 200 else p_text
-                        break
-            
-            if text:
-                articles.append(ArticleInfo(
-                    title=text,
-                    publish_time=publish_time,
-                    author=author,
-                    summary=summary,
-                    detail_url=full_url,
-                    crawl_time=time.strftime("%Y-%m-%d %H:%M:%S")
-                ))
+                full_url = urljoin(base_url, href)
+                
+                if full_url in seen_urls:
+                    continue
+                
+                if not self._is_valid_article_link(href, text, base_url):
+                    continue
+                
+                seen_urls.add(full_url)
+                
+                publish_time, author = self._extract_meta_info(container)
+                summary = self._extract_summary(container, text)
+                
+                if text and len(text) >= 8:
+                    articles.append(ArticleInfo(
+                        title=text,
+                        publish_time=publish_time,
+                        author=author,
+                        summary=summary,
+                        detail_url=full_url,
+                        crawl_time=time.strftime("%Y-%m-%d %H:%M:%S")
+                    ))
+        
+        articles = self._deduplicate_articles(articles)
         
         return articles[:50]
+
+    def _deduplicate_articles(self, articles: List[ArticleInfo]) -> List[ArticleInfo]:
+        """
+        对文章列表去重
+        
+        Args:
+            articles: 文章列表
+            
+        Returns:
+            去重后的文章列表
+        """
+        seen = set()
+        unique_articles = []
+        
+        for article in articles:
+            key = (article.title.lower().strip(), article.detail_url)
+            if key not in seen:
+                seen.add(key)
+                unique_articles.append(article)
+        
+        return unique_articles
 
     def crawl_page(self, url: str) -> tuple[List[ArticleInfo], Optional[str]]:
         """
