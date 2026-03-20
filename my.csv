@@ -1,0 +1,27 @@
+﻿文章标题,作者,发布时间,摘要,详情链接
+【编辑推荐】,,,,https://www.cnblogs.com/wmyskxz/p/19715309
+【最多推荐】,,,,https://www.cnblogs.com/taohaijun/p/19742241
+【新闻头条】,,,,https://news.cnblogs.com/n/818322/
+【推荐新闻】,,,,https://news.cnblogs.com/n/818330/
+【原】Python+AI学习笔记（01）大模型调用准备工作 与 OpenAI库基础使用,"{name:""代码屠夫""}",,1 # Python + AI 准备工作： 2 # 1、在阿里百炼大模型服务平台注册账号，并登录激活 3 # 2、点击左侧菜单的“密钥管理”，创建APIKey 4 # 3、选择合适的模型，并点击左侧菜单的“模型用量”，开启“免费额度用完即停”，这样等到免费额度用完就停止使用，不会私下扣费 5 # 4 ...,https://www.cnblogs.com/iflytek/p/19722324
+链表（精选答案）,绵满,,"链表 (1) 相交链表 """""" 给你两个单链表的头节点 headA 和 headB ，请你找出并返回两个单链表相交的起始节点。如果两个链表不存在相交节点，返回 null """""" A, B = headA, headB while A != B: A = A.next if A else headB  ...",https://www.cnblogs.com/mianmaner/p/19718430
+哈希 & 双指针 & 滑动窗口（精选答案）,绵满,,"哈希 (1) twosum 问题返回数组下标 """""" 如果假设输入一个数组 nums 和一个目标和 target，请你返回 nums 中能够凑出 target 的两个元素的数组下标 输入：nums = [2,7,11,15], target = 9 输出：[0,1] """""" hashmap = {} ...",https://www.cnblogs.com/mianmaner/p/19715055
+python 列表元素全排列,最大的敌人是自律,,"题目描述 给定一个列表，对列表元素进行全排列，使得生成一个包含列表的列表，且全排列不能重复，例子： 输入：nums = [1,2,3] 输出：[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]] 实现方式 使用python 自带的itertools.pe ...",https://www.cnblogs.com/yzysimpletest/p/19712546
+IDA-Moles 1.0.7 SDK 接口指南,lyshark,,IDA Moles 是一款专业逆向分析接口工具，专为 IDA Pro 9.1 打造，并适配 Python 3.8 及以上版本，该工具以标准化调用逻辑为核心，能高效控制 IDA Pro 执行反汇编、反编译、内存分析等各类逆向操作，拥有高效反编译控制、高级调试、内存分析、函数解析、MCP 服务器扩展及自... ...,https://www.cnblogs.com/LyShark/p/19684459
+探索视觉的边界：用 Manim 重现有趣的知觉错觉,wang_yb,,这些错觉以清晰而明确的方式告诉我们：我们并非直接体验这个世界。 我们常常相信“眼见为实”，但知觉错觉告诉我们：事实并非如此。 我们的大脑并非直接复制世界，而是在构建一个基于经验与期望的“最佳猜测模型”。 今天，我们将通过 5 种经典的知觉错觉，来探索视觉的奥秘。 前三种是静态图像错觉，后两种则是动态 ...,https://www.cnblogs.com/wang_yb/p/19682287
+【Python 教程】如何将 JSON 数据转换为 Excel 工作表,LAYONTHEGROUND,,在数据处理场景中，JSON 作为轻量级数据交换格式被广泛使用，而 Excel 则是业务分析、数据交付的核心载体。将 JSON 数据结构化转换为 Excel 文件，是日常开发中高频且基础的需求。本文将介绍如何使用免费库 Free Spire.XLS for Python 完成这一转换任务，并提供处理复 ...,https://www.cnblogs.com/jazz-z/p/19672608
+在Python中用any-singleton实现单例模式,Orange233,,"大部分情况下，单例模式可以很容易得被实现，并且正确运行。但总是要写一小段代码来实现，就不那么方便，也不易于管理。
+为此，我就做了个简易的单例模式工具库——Any-singleton。
+Any-singleton提供了两大功能：“创建单例”和“使函数仅运行一次”。 ...",https://www.cnblogs.com/orange233/p/19670921/using_any-singleton_to_implement_singleton_pattern
+ManimCE v0.20.1 发布：LaTeX 渲染修复与动画稳定性提升,wang_yb,,这次发布的是一个“补丁版本”，距离上次的大版本发布只有几天。 主要修改部分是： ✅ Bug 修复（MathTex 解析、DashedLine 动画、AnimationGroups 检测等） ✅ 小优化（Docker 镜像、警告静音） ✅ 文档补充 如果你正在使用 Manim 制作数学动画，建议尽快升 ...,https://www.cnblogs.com/wang_yb/p/19657845
+使用 pkgutil 实现动态插件系统,花酒锄作田,,pkgutil 是 Python 标准库中的一个模块，提供了用于处理 Python 包的工具函数。它的核心功能之一是 iter_modules() 函数，能够动态遍历和发现指定包路径下的所有子模块和子包。这一特性使其成为实现动态插件系统的选择之一 ...,https://www.cnblogs.com/XY-Heruo/p/19656788
+三大搜索引擎 URL 推送 API 详解：百度、必应、谷歌,编程我的一切,,三大搜索引擎 URL 推送 API 详解：百度、必应、谷歌 三大搜索引擎 URL 推送 API 详解：百度、必应、谷歌快速收录方法 在SEO（搜索引擎优化）工作中，“收录”是流量获取的第一步——只有网页被搜索引擎爬虫抓取并收录，才有可能在搜索结果中展现、获得自然流量。而传统的等待爬虫主动发现链接的方 ...,https://www.cnblogs.com/qishun/p/19656021
+Manim CE v0.20.0 发布：动画构建更丝滑，随机性终于“可控”了！,wang_yb,,大家新年好！Manim Community Edition (CE) 刚刚发布了里程碑式的 v0.20.0 版本。 如果你觉得以前写 updater（更新程序）太啰嗦，或者每次渲染随机场景结果都不一样让你抓狂，那么这次更新绝对是为你准备的！ 本次更新不仅重构了核心组件，还带来了一些超甜的“语法糖”。 ...,https://www.cnblogs.com/wang_yb/p/19628043
+手把手教你用 Python 批量拼接图片（无需ps，适用快速修改拼接）附已打包好软件链接,Laurentianelle,,** 背景介绍** 日常工作或学习中，我们经常会遇到这样的问题： 有一堆图片（比如实验截图、作品图、论文附图） 想按固定排版拼接成一张大图 要求清晰度不能降低 还要自动分组，批量生成多张拼图 如果手动用 PS 一张张拖拽，不仅累，还容易出错。 今天这段 Python 代码可以帮你： ✅ 自动读取文件 ...,https://www.cnblogs.com/Laurentianelle/p/19618359
+Flask - 常见应用部署方案,花酒锄作田,,前言 开发调试阶段，运行 Flask 的方式多直接使用 app.run()，但 Flask 内置的 WSGI Server 的性能并不高。对于生产环境，一般使用 gunicorn。如果老项目并不需要多高的性能，而且用了很多单进程内的共享变量，使用 gunicorn 会影响不同会话间的通信，那么也可以 ...,https://www.cnblogs.com/XY-Heruo/p/19615176
+使用Mixin类简单重构配置模块,花酒锄作田,,前言 按照个人习惯，项目伊始我会按照如下结构组织项目配置，也就是配置文件放在conf/目录，单独写一个配置模块pkg/config.py去读取加载。有的小项目还好，没什么配置项。但有的项目要调用很多第三方的接口，配置文件写了一堆接口地址、认证方式等，配置模块也相应增加了几百行。看着这快上千行的配置模 ...,https://www.cnblogs.com/XY-Heruo/p/19606287
+SQLAlchemy中使用UPSERT,花酒锄作田,,"前言 SQLite 和 PostgreSQL 都支持 UPSERT 操作，即""有则更新，无则新增""。冲突列必须有唯一约束。 语法： PostgreSQL: INSERT ... ON CONFLICT (column) DO UPDATE/NOTHING SQLite: INSERT ... ON  ...",https://www.cnblogs.com/XY-Heruo/p/19592220
+决策树极简入门,wang_yb,,我们在学习机器学习算法时，往往会被各种枯燥的数学公式所劝退。 今天，我将尝试用结合实际生活的方式，来介绍一个非常经典，而且可能是最“懂你心意”的算法——决策树 (Decision Tree)。。 别被这个术语吓到了，其实你每天点外卖的时候都在用它。 想象一下，下午三点，你站在奶茶店门口（或者打开了外 ...,https://www.cnblogs.com/wang_yb/p/19587107
+告别沉闷的直方图：绘制高颜值的威尔金森图与麦穗图,wang_yb,,"在数据可视化世界中，我们经常用直方图来描述数据的分布情况，但今天我想介绍两种特别而优雅的点状图变体：威尔金森点状图和麦穗图。 它们像数据世界的""点彩派""画家，用简单的点创造出丰富的信息层次。 与直方图相比，这种点绘法不仅能够更直观地展示数据分布的细节，还能更好地揭示数据之间的关系和模式，使得观察者能 ...",https://www.cnblogs.com/wang_yb/p/19579048
+数据“显微镜”：蜂群图让每个数据点都发声,wang_yb,,想象一下夏日的花丛中，成群的蜜蜂围绕着花朵忙碌地飞舞。每只蜜蜂都是一个独立的数据点，它们既保持群体聚集的形态，又不会完全重叠在一起。 这就是蜂群图（Swarm Plot）的核心理念——在有限的空间内展示所有数据点，让每个点都能被清晰看见。 蜂群图是一种特殊的数据可视化图表，它将分类数据与数值数据结合 ...,https://www.cnblogs.com/wang_yb/p/19557785
+Python 高效实现 Excel 转 TXT 文本,LAYONTHEGROUND,,在数据处理场景中，将Excel文件转换为纯文本（TXT）格式便成为了一个常见的需求。传统的手动复制粘贴，不仅效率低下，更容易因格式不兼容、数据量庞大而引发错误。本文将解析如何通过 Spire.XLS for Python 实现 Excel 转 TXT 的高效、无依赖操作，提升数据处理效率和灵活性。  ...,https://www.cnblogs.com/jazz-z/p/19547652
